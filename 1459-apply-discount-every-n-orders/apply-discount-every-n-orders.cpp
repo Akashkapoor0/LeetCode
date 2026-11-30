@@ -1,25 +1,29 @@
 class Cashier {
-private:
-    int n, discount, count = 0;
-    int priceMap[201] = {0};
-
 public:
-    Cashier(int n, int discount, vector<int>& products, vector<int>& prices) 
-        : n(n), discount(discount) {
-        for (size_t i = 0; i < products.size(); ++i) {
-            priceMap[products[i]] = prices[i];
+    int N, D, cnt = 0;
+    unordered_map<int, int> mp;
+
+    Cashier(int n, int discount, vector<int>& products, vector<int>& prices) {
+        N = n;
+        D = discount;
+
+        for(int i = 0; i < products.size(); i++) {
+            mp[products[i]] = prices[i];
         }
     }
-    
+
     double getBill(vector<int> product, vector<int> amount) {
-        ++count;
-        double total = 0.0;
-        for (size_t i = 0; i < product.size(); ++i) {
-            total += priceMap[product[i]] * amount[i];
+        cnt++;
+        double bill = 0;
+
+        for(int i = 0; i < product.size(); i++) {
+            bill += mp[product[i]] * amount[i];
         }
-        if (count % n == 0) {
-            total *= (100.0 - discount) / 100.0;
+
+        if(cnt % N == 0) {
+            bill = bill * (100 - D) / 100.0;
         }
-        return total;
+
+        return bill;
     }
 };
